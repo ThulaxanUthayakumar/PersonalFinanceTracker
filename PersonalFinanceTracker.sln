@@ -1,0 +1,54 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Domain", "backend/src/PersonalFinanceTracker.Domain/PersonalFinanceTracker.Domain.csproj", "{B6E677B2-112C-463A-8D8F-3BD48C5B34A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Application", "backend/src/PersonalFinanceTracker.Application/PersonalFinanceTracker.Application.csproj", "{F8ADDC93-8724-4CB1-9C9C-EE9CFED73A2C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Persistence", "backend/src/PersonalFinanceTracker.Persistence/PersonalFinanceTracker.Persistence.csproj", "{D9D4F452-75D8-41E3-B7F2-3F573F55BCE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Infrastructure", "backend/src/PersonalFinanceTracker.Infrastructure/PersonalFinanceTracker.Infrastructure.csproj", "{B2BBD006-5ACF-4B59-B91F-48D02D7E64AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Api", "backend/src/PersonalFinanceTracker.Api/PersonalFinanceTracker.Api.csproj", "{203035BA-415C-46DB-95D9-70357C4C49D2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Domain.Tests", "backend/tests/PersonalFinanceTracker.Domain.Tests/PersonalFinanceTracker.Domain.Tests.csproj", "{B70FC798-F7D2-4EE7-B6BE-927BBEE9BD71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalFinanceTracker.Application.Tests", "backend/tests/PersonalFinanceTracker.Application.Tests/PersonalFinanceTracker.Application.Tests.csproj", "{EC54C2B8-A916-460B-A71A-729B18567986}"
+EndProject
+Global
+    GlobalSection(SolutionConfigurationPlatforms) = preSolution
+        Debug|Any CPU = Debug|Any CPU
+        Release|Any CPU = Release|Any CPU
+    EndGlobalSection
+    GlobalSection(ProjectConfigurationPlatforms) = postSolution
+        {B6E677B2-112C-463A-8D8F-3BD48C5B34A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {B6E677B2-112C-463A-8D8F-3BD48C5B34A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {B6E677B2-112C-463A-8D8F-3BD48C5B34A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {B6E677B2-112C-463A-8D8F-3BD48C5B34A1}.Release|Any CPU.Build.0 = Release|Any CPU
+        {F8ADDC93-8724-4CB1-9C9C-EE9CFED73A2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {F8ADDC93-8724-4CB1-9C9C-EE9CFED73A2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {F8ADDC93-8724-4CB1-9C9C-EE9CFED73A2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {F8ADDC93-8724-4CB1-9C9C-EE9CFED73A2C}.Release|Any CPU.Build.0 = Release|Any CPU
+        {D9D4F452-75D8-41E3-B7F2-3F573F55BCE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {D9D4F452-75D8-41E3-B7F2-3F573F55BCE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {D9D4F452-75D8-41E3-B7F2-3F573F55BCE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {D9D4F452-75D8-41E3-B7F2-3F573F55BCE8}.Release|Any CPU.Build.0 = Release|Any CPU
+        {B2BBD006-5ACF-4B59-B91F-48D02D7E64AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {B2BBD006-5ACF-4B59-B91F-48D02D7E64AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {B2BBD006-5ACF-4B59-B91F-48D02D7E64AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {B2BBD006-5ACF-4B59-B91F-48D02D7E64AF}.Release|Any CPU.Build.0 = Release|Any CPU
+        {203035BA-415C-46DB-95D9-70357C4C49D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {203035BA-415C-46DB-95D9-70357C4C49D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {203035BA-415C-46DB-95D9-70357C4C49D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {203035BA-415C-46DB-95D9-70357C4C49D2}.Release|Any CPU.Build.0 = Release|Any CPU
+        {B70FC798-F7D2-4EE7-B6BE-927BBEE9BD71}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {B70FC798-F7D2-4EE7-B6BE-927BBEE9BD71}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {B70FC798-F7D2-4EE7-B6BE-927BBEE9BD71}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {B70FC798-F7D2-4EE7-B6BE-927BBEE9BD71}.Release|Any CPU.Build.0 = Release|Any CPU
+        {EC54C2B8-A916-460B-A71A-729B18567986}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {EC54C2B8-A916-460B-A71A-729B18567986}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {EC54C2B8-A916-460B-A71A-729B18567986}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {EC54C2B8-A916-460B-A71A-729B18567986}.Release|Any CPU.Build.0 = Release|Any CPU
+    EndGlobalSection
+EndGlobal

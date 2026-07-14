@@ -1,0 +1,33 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Node
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Production.json
+
+# Runtime files
+**/wwwroot/uploads/
+**/storage/
+**/logs/
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

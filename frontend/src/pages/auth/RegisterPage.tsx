@@ -1,0 +1,12 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
+import { z } from 'zod';
+import { api } from '@/api/client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { problemMessage } from '@/lib/utils';
+const schema = z.object({ displayName: z.string().min(2).max(150), email: z.string().email(), password: z.string().min(8).regex(/[A-Z]/, 'Include an uppercase letter.').regex(/[a-z]/, 'Include a lowercase letter.').regex(/[0-9]/, 'Include a number.').regex(/[^A-Za-z0-9]/, 'Include a symbol.') });
+type Form = z.infer<typeof schema>;
+export function RegisterPage() { const [message, setMessage] = useState(''); const [error, setError] = useState(''); const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Form>({ resolver: zodResolver(schema) }); const submit = handleSubmit(async (values) => { try { setError(''); const response = await api.post<{ message: string }>('/auth/register', values); setMessage(response.data.message); } catch (e) { setError(problemMessage(e)); } }); return <div><h1 className="text-3xl font-bold">Create your account</h1><p className="mt-2 text-muted-foreground">Start tracking with secure defaults.</p>{message ? <div className="mt-6 rounded-xl bg-primary/10 p-4 text-sm text-primary">{message} In local development, the verification link is logged by the API.</div> : <form className="mt-6 space-y-4" onSubmit={submit}>{error && <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</div>}<label className="grid gap-2 text-sm font-medium">Name<Input {...register('displayName')} />{errors.displayName && <span className="text-xs text-destructive">{errors.displayName.message}</span>}</label><label className="grid gap-2 text-sm font-medium">Email<Input type="email" {...register('email')} />{errors.email && <span className="text-xs text-destructive">{errors.email.message}</span>}</label><label className="grid gap-2 text-sm font-medium">Password<Input type="password" {...register('password')} />{errors.password && <span className="text-xs text-destructive">{errors.password.message}</span>}</label><Button className="w-full" size="lg" disabled={isSubmitting}>{isSubmitting ? 'Creating…' : 'Create account'}</Button></form>}<p className="mt-6 text-center text-sm text-muted-foreground">Already registered? <Link className="font-medium text-primary" to="/login">Sign in</Link></p></div>; }

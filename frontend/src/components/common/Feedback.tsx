@@ -1,0 +1,4 @@
+import { AlertTriangle, LoaderCircle, WalletCards } from 'lucide-react';
+export function LoadingState({ label = 'Loading…' }: { label?: string }) { return <div className="flex min-h-40 items-center justify-center gap-2 text-muted-foreground"><LoaderCircle className="h-5 w-5 animate-spin" />{label}</div>; }
+export function ErrorState({ message }: { message: string }) { return <div className="flex min-h-32 items-center justify-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-destructive"><AlertTriangle className="h-5 w-5" />{message}</div>; }
+export function EmptyState({ title, description }: { title: string; description: string }) { return <div className="flex min-h-40 flex-col items-center justify-center text-center"><WalletCards className="mb-3 h-9 w-9 text-muted-foreground" /><h3 className="font-semibold">{title}</h3><p className="mt-1 max-w-md text-sm text-muted-foreground">{description}</p></div>; }
