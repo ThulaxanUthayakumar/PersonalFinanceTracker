@@ -1,133 +1,148 @@
-# Personal Finance Tracker
+# 💰 Personal Finance Tracker
 
-A full-stack personal finance application built with React 19, TypeScript, Tailwind/Shadcn-style source components, TanStack Query, Recharts, ASP.NET Core 8, Identity, JWT, EF Core, and SQL Server.
+A production-ready full-stack **Personal Finance Tracker** built with **React, TypeScript, ASP.NET Core 8 Web API, and SQL Server**. This application helps users manage their personal finances by tracking income, expenses, budgets, savings goals, and financial reports through a secure and intuitive interface.
 
-## Included functionality
+## 🚀 Features
 
-- Registration, email verification, login, logout, password reset/change, short-lived JWT access tokens, rotating refresh-token cookies, token-family reuse detection, role authorization, and account lockout.
-- Dashboard metrics and charts.
-- Income/expense CRUD, server-side search/filter/sort/pagination, CSV export, Excel export, receipt upload, and soft deletion.
-- System/custom categories with ownership enforcement.
-- Weekly, monthly, and custom budgets with threshold notifications.
-- Savings goals with auditable contributions and completion notifications.
-- Date-range reports, notification management, profile picture, currency/language/theme preferences, dark mode, and an admin panel.
-- SQL Server indexes/constraints, repository/unit of work, validation, Problem Details, rate limiting, secure headers, structured logging, health checks, Swagger, Docker Compose, tests, and CI.
+* 🔐 JWT Authentication & Role-Based Authorization
+* 👤 User Registration & Login
+* 💵 Income Management
+* 💸 Expense Management
+* 📂 Custom Categories
+* 📊 Interactive Dashboard
+* 📈 Financial Reports & Analytics
+* 🎯 Savings Goals
+* 💼 Budget Management
+* 🔍 Search, Filter & Pagination
+* 📤 CSV & Excel Export
+* 🌙 Dark & Light Mode
+* 📱 Fully Responsive Design
+* 👨‍💼 Admin Panel
+* 🔒 Secure Password Hashing & Refresh Tokens
 
-## Repository structure
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React 19
+* Vite
+* TypeScript
+* Tailwind CSS
+* Shadcn UI
+* React Router
+* Axios
+* React Hook Form
+* TanStack Query
+* Recharts
+* Framer Motion
+
+### Backend
+
+* ASP.NET Core 8 Web API
+* Entity Framework Core
+* SQL Server
+* JWT Authentication
+* AutoMapper
+* FluentValidation
+* Clean Architecture
+* Repository Pattern
+* Unit of Work
+
+### Database
+
+* SQL Server
+
+## 📁 Project Structure
 
 ```text
-backend/src/
-  PersonalFinanceTracker.Domain
-  PersonalFinanceTracker.Application
-  PersonalFinanceTracker.Persistence
-  PersonalFinanceTracker.Infrastructure
-  PersonalFinanceTracker.Api
-backend/tests/
-frontend/
-docs/
-scripts/
+PersonalFinanceTracker/
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── API/
+│   ├── Application/
+│   ├── Domain/
+│   ├── Infrastructure/
+│   ├── Persistence/
+│   └── PersonalFinanceTracker.sln
+│
+└── README.md
 ```
 
-## Fastest start: Docker
+## ⚙️ Getting Started
 
-Requirements: Docker Desktop or Docker Engine with Compose.
+### Clone the Repository
 
 ```bash
-cp .env.example .env
-# Replace every sample value in .env, then run:
-docker compose up --build
+git clone https://github.com/YOUR_USERNAME/PersonalFinanceTracker.git
+cd PersonalFinanceTracker
 ```
 
-Open:
-
-- Web app: `http://localhost:3000`
-- API: `http://localhost:8080`
-- Swagger in Development: `http://localhost:8080/swagger`
-- Health: `http://localhost:8080/health`
-
-An administrator is seeded only when `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` are set in your local `.env` file. Replace every example value before starting the stack, and never reuse development credentials in a shared or production deployment.
-
-## Run manually
-
-Requirements:
-
-- .NET 8 SDK
-- Node.js 22+
-- SQL Server 2022 or compatible Azure SQL
-
-Start SQL Server and configure local secrets without committing them:
-
-```bash
-dotnet user-secrets --project backend/src/PersonalFinanceTracker.Api set "ConnectionStrings:DefaultConnection" "Server=localhost,1433;Database=PersonalFinanceTracker;User Id=sa;Password=<YOUR_PASSWORD>;TrustServerCertificate=True;Encrypt=False"
-dotnet user-secrets --project backend/src/PersonalFinanceTracker.Api set "Jwt:Key" "<AT_LEAST_32_RANDOM_CHARACTERS>"
-dotnet user-secrets --project backend/src/PersonalFinanceTracker.Api set "Database:UseEnsureCreated" "true"
-
-dotnet restore PersonalFinanceTracker.sln
-dotnet run --project backend/src/PersonalFinanceTracker.Api
-```
-
-In a second terminal:
+### Frontend Setup
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
-The manual API defaults to `http://localhost:5080`; the frontend sample environment points there.
-
-## Database workflows
-
-Local Docker uses `Database:UseEnsureCreated=true` for immediate startup. For reviewed, production-style migrations:
+### Backend Setup
 
 ```bash
-export PFT_DESIGN_TIME_CONNECTION="Server=localhost,1433;Database=PersonalFinanceTracker;User Id=sa;Password=<YOUR_PASSWORD>;TrustServerCertificate=True;Encrypt=False"
 cd backend
-dotnet tool restore
-cd ..
-./scripts/create-migration.sh InitialCreate
-./scripts/update-database.sh
+dotnet restore
+dotnet ef database update
+dotnet run
 ```
 
-Set `Database__UseEnsureCreated=false` after migrations exist. Commit migration source files after reviewing generated SQL.
+## 📸 Screenshots
 
-## Email verification in development
+Add screenshots of the following pages after completing the project:
 
-When no SMTP host is configured, verification and password-reset emails are written to API logs. Configure `Email:*` settings for real delivery.
+* Login
+* Register
+* Dashboard
+* Income Management
+* Expense Management
+* Budget Management
+* Savings Goals
+* Reports
+* Admin Panel
 
-## Tests and quality checks
+## 🔐 Authentication
 
-```bash
-dotnet test PersonalFinanceTracker.sln
-cd frontend
-npm run typecheck
-npm run test
-npm run build
-```
+* JWT Access Token
+* Refresh Token
+* Password Hashing
+* Role-Based Authorization
 
-## Security notes
+## 📊 Future Enhancements
 
-- Do not commit production secrets.
-- Serve frontend and API only over HTTPS.
-- Keep CORS origins exact.
-- Store access tokens in memory; refresh tokens are HttpOnly cookies and hashed in the database.
-- Receipt files are stored outside the public web root and are served only through ownership-protected API endpoints. The local file store is suitable for one-instance deployments; replace it with authenticated object storage and malware scanning for larger production deployments.
-- The starter uses one preferred currency per account and does not perform foreign-exchange conversion. A preference change is blocked after financial records exist to prevent misleading totals.
-- Apply Content Security Policy to the frontend host. The API returns a restrictive API-specific CSP.
-- Review retention, privacy, backup, audit, tax, and financial regulations for the deployment jurisdiction.
+* Email Notifications
+* Multi-Currency Support
+* AI-Powered Spending Insights
+* Recurring Transactions
+* Mobile Application
+* Cloud Deployment
 
-See [Architecture](docs/ARCHITECTURE.md), [ERD](docs/ERD.md), [API](docs/API.md), [Deployment](docs/DEPLOYMENT.md), and [Build Verification](BUILD_VERIFICATION.md).
+## 🤝 Contributing
 
-## Suggested Git history
+Contributions are welcome. Feel free to fork the repository, create a feature branch, and submit a pull request.
 
-```text
-chore(repo): initialize full-stack finance tracker
-feat(auth): add Identity JWT and rotating refresh tokens
-feat(finance): add categories transactions and exports
-feat(planning): add budgets alerts and savings goals
-feat(analytics): add dashboard reports and notifications
-feat(web): add responsive React dashboard and account flows
-test: add domain application and frontend tests
-chore(devops): add Docker CI and deployment documentation
-```
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 👨‍💻 Author
+
+**Thulaxan Uthayakumar**
+
+* GitHub: https://github.com/ThulaxanUthayakumar
+* LinkedIn: https://www.linkedin.com/in/thulaxan/
+
+---
+
+⭐ If you found this project helpful, consider giving it a star on GitHub!
